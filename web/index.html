@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First agent</title>
+<meta name="description" content="A scorecard for choosing the first workflow to give an agent.">
+<style>
+  :root {
+    --paper: #f7f5f0;
+    --card: #ffffff;
+    --ink: #1c1b19;
+    --muted: #6a665e;
+    --line: #dedad1;
+    --accent: #0c6b58;
+    --accent-soft: #e2f0ec;
+    --warn: #9a5b00;
+    --warn-soft: #f8ecd6;
+    --stop: #5f5b54;
+    --stop-soft: #eceae4;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #151513;
+      --card: #1e1d1b;
+      --ink: #efece5;
+      --muted: #a39e93;
+      --line: #34322e;
+      --accent: #5cc4ab;
+      --accent-soft: #17302a;
+      --warn: #e5b05a;
+      --warn-soft: #33290f;
+      --stop: #b7b2a7;
+      --stop-soft: #2a2926;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); max-width: 62ch; }
+  .start { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 24px 0 8px; }
+  .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 220px; min-width: 0; }
+  label.small, .small { font-size: 13px; color: var(--muted); }
+  input[type=text], input[type=number], select {
+    font: inherit; color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%;
+  }
+  input:focus-visible, select:focus-visible, button:focus-visible, .opt input:focus-visible + span {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
+  @media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
+  h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; font-weight: 600; }
+  .questions h2:first-child { margin-top: 0; }
+  fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); margin: 0 0 10px; padding: 14px 16px; min-width: 0; }
+  legend { float: left; width: 100%; padding: 0; font-weight: 600; margin-bottom: 2px; }
+  fieldset .help { clear: both; color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+  .opts { display: flex; flex-direction: column; gap: 6px; }
+  .opts.row { flex-direction: row; }
+  .opt { position: relative; display: block; }
+  .opt input { position: absolute; opacity: 0; inset: 0; }
+  .opt span { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  .opts.row .opt { flex: 1; text-align: center; }
+  .opt input:checked + span { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .num { display: flex; align-items: center; gap: 10px; }
+  .num input { max-width: 140px; }
+  .result { position: sticky; top: 16px; }
+  .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 20px; }
+  .verdict { border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
+  .verdict .tag { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+  .verdict .sum { margin: 4px 0 0; font-size: 17px; line-height: 1.35; }
+  .verdict .rule { margin: 8px 0 0; font-size: 13px; opacity: 0.85; }
+  .verdict.start-here { background: var(--accent-soft); color: var(--accent); }
+  .verdict.close-the-gates { background: var(--warn-soft); color: var(--warn); }
+  .verdict.not-first { background: var(--stop-soft); color: var(--stop); }
+  .verdict.empty { background: var(--stop-soft); color: var(--muted); }
+  .verdict .sum, .verdict .rule { color: var(--ink); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .rows li:first-child { border-top: 0; }
+  .rows .name { font-weight: 600; }
+  .rows .why { grid-column: 2; color: var(--muted); font-size: 14px; }
+  .dots { display: inline-flex; gap: 4px; padding-top: 6px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--accent); }
+  .dots i.on { background: var(--accent); }
+  .mark { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; padding-top: 3px; }
+  .mark.open { color: var(--accent); }
+  .mark.closed, .mark.sign { color: var(--warn); }
+  .panel h3 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 4px; font-weight: 600; display: flex; justify-content: space-between; }
+  .panel h3 b { color: var(--ink); letter-spacing: 0; text-transform: none; font-size: 14px; }
+  ol.next { margin: 6px 0 0; padding-left: 20px; }
+  ol.next li { margin: 4px 0; }
+  .none { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  button { font: inherit; border-radius: 8px; padding: 9px 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 600; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .shortlist { margin-top: 40px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; }
+  th, td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td .team { color: var(--muted); font-size: 14px; }
+  .pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .pill.start-here { background: var(--accent-soft); color: var(--accent); }
+  .pill.close-the-gates { background: var(--warn-soft); color: var(--warn); }
+  .pill.not-first { background: var(--stop-soft); color: var(--stop); }
+  td button { padding: 4px 10px; font-size: 13px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; max-width: 70ch; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Where to put the first agent</h1>
+    <p>Describe one workflow and answer thirteen questions. Five tests, five warning signs and three gates are read from your answers, and a rule table gives the verdict. No model is involved, and nothing leaves this page.</p>
+  </header>
+
+  <div class="start">
+    <div class="field">
+      <label class="small" for="name">Workflow</label>
+      <input type="text" id="name" placeholder="Check new claims for missing documents" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="small" for="team">Team that does it today</label>
+      <input type="text" id="team" placeholder="Insurance claims" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="small" for="example">Or load a worked example</label>
+      <select id="example"><option value="">Choose…</option></select>
+    </div>
+  </div>
+
+  <div class="grid">
+    <form class="questions" id="questions" novalidate></form>
+
+    <aside class="result" aria-live="polite">
+      <div class="panel" id="card"></div>
+    </aside>
+  </div>
+
+  <section class="shortlist" id="shortlist" hidden>
+    <h2>Shortlist, in order</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="n">#</th><th>Workflow</th><th class="n">Tests</th><th class="n">Signs</th><th class="n">Gates</th><th>Verdict</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" id="download">Download as JSON</button>
+      <button type="button" id="clear">Clear the shortlist</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>The order of a shortlist is: verdict, fewer warning signs, higher test total, fewer closed gates, more runs a week, fewer weeks to live. The thresholds are judgement and are written in one place in the source, so you can argue with them.</p>
+  </footer>
+</div>
+
+<script type="module">
+import { QUESTIONS } from "./lib/questions.js";
+import { score } from "./lib/score.js";
+import { rank } from "./lib/rank.js";
+import { EXAMPLES } from "./lib/examples.js";
+
+const LABEL = { "start-here": "Start here", "close-the-gates": "Close the gates first", "not-first": "Not first" };
+const el = (tag, attrs = {}, ...children) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else node.setAttribute(k, v);
+  }
+  node.append(...children);
+  return node;
+};
+
+const form = document.getElementById("questions");
+const card = document.getElementById("card");
+const nameInput = document.getElementById("name");
+const teamInput = document.getElementById("team");
+const exampleSelect = document.getElementById("example");
+const shortlistSection = document.getElementById("shortlist");
+const rows = document.getElementById("rows");
+
+let shortlist = [];
+
+// Build the questions from the same list the command line reads.
+let group = "";
+for (const q of QUESTIONS) {
+  if (q.group !== group) {
+    group = q.group;
+    form.append(el("h2", { text: group }));
+  }
+  const set = el("fieldset", {}, el("legend", { text: q.ask }), el("p", { class: "help", text: q.help }));
+  if (q.kind === "choice" || q.kind === "yes-no") {
+    const options = q.kind === "choice" ? q.options : [{ value: "true", label: "Yes" }, { value: "false", label: "No" }];
+    const box = el("div", { class: q.kind === "yes-no" ? "opts row" : "opts" });
+    for (const o of options) {
+      box.append(el("label", { class: "opt" }, el("input", { type: "radio", name: q.id, value: o.value }), el("span", { text: o.label })));
+    }
+    set.append(box);
+  } else {
+    set.append(el("div", { class: "num" },
+      el("input", { type: "number", name: q.id, min: "0", step: "any", inputmode: "decimal", "aria-label": q.ask }),
+      el("span", { class: "small", text: q.unit })));
+  }
+  form.append(set);
+}
+
+for (const ex of EXAMPLES) exampleSelect.append(el("option", { value: ex.id, text: ex.name }));
+
+function readAnswers() {
+  const answers = {};
+  let missing = 0;
+  for (const q of QUESTIONS) {
+    if (q.kind === "number") {
+      const raw = form.elements[q.id].value.trim();
+      const n = Number(raw);
+      if (raw === "" || !Number.isFinite(n) || n < 0) missing++;
+      else answers[q.id] = n;
+    } else {
+      const picked = form.querySelector(`input[name="${q.id}"]:checked`);
+      if (!picked) missing++;
+      else answers[q.id] = q.kind === "yes-no" ? picked.value === "true" : picked.value;
+    }
+  }
+  return { answers, missing };
+}
+
+function fill(workflow) {
+  nameInput.value = workflow.name;
+  teamInput.value = workflow.team;
+  for (const q of QUESTIONS) {
+    const v = workflow.answers[q.id];
+    if (q.kind === "number") form.elements[q.id].value = String(v);
+    else for (const input of form.querySelectorAll(`input[name="${q.id}"]`)) input.checked = input.value === String(v);
+  }
+  render();
+}
+
+function current() {
+  const { answers } = readAnswers();
+  const name = nameInput.value.trim() || "Untitled workflow";
+  return {
+    id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "workflow",
+    name,
+    team: teamInput.value.trim() || "Unnamed team",
+    description: name,
+    answers,
+  };
+}
+
+function render() {
+  const { answers, missing } = readAnswers();
+  card.replaceChildren();
+  if (missing > 0) {
+    card.append(
+      el("div", { class: "verdict empty" },
+        el("div", { class: "tag", text: "Scorecard" }),
+        el("p", { class: "sum", text: missing === QUESTIONS.length ? "Answer the questions, or load a worked example." : `${missing} ${missing === 1 ? "question" : "questions"} left.` })));
+    return;
+  }
+  const result = score(answers);
+  const d = result.decision;
+  card.append(
+    el("div", { class: `verdict ${d.verdict}` },
+      el("div", { class: "tag", text: LABEL[d.verdict] }),
+      el("p", { class: "sum", text: d.summary }),
+      el("p", { class: "rule", text: `Rule ${d.rule}: ${d.ruleText.toLowerCase()}.` })));
+
+  const tests = el("ul", { class: "rows" });
+  for (const c of result.criteria) {
+    const dots = el("span", { class: "dots", role: "img", "aria-label": `${c.level} out of 2` },
+      el("i", { class: c.level >= 1 ? "on" : "" }), el("i", { class: c.level >= 2 ? "on" : "" }));
+    tests.append(el("li", {}, dots, el("span", { class: "name", text: c.label }), el("span", { class: "why", text: c.why })));
+  }
+  card.append(el("h3", {}, el("span", { text: "The five tests" }), el("b", { text: `${result.total} out of 10` })), tests);
+
+  card.append(el("h3", {}, el("span", { text: "Warning signs" }), el("b", { text: String(result.smells.length) })));
+  if (result.smells.length === 0) card.append(el("p", { class: "none", text: "None." }));
+  else {
+    const list = el("ul", { class: "rows" });
+    for (const s of result.smells) list.append(el("li", {}, el("span", { class: "mark sign", text: "SIGN" }), el("span", { class: "name", text: s.label }), el("span", { class: "why", text: s.why })));
+    card.append(list);
+  }
+
+  const gates = el("ul", { class: "rows" });
+  for (const g of result.gates) gates.append(el("li", {}, el("span", { class: `mark ${g.open ? "open" : "closed"}`, text: g.open ? "OPEN" : "SHUT" }), el("span", { class: "name", text: g.label }), el("span", { class: "why", text: g.why })));
+  card.append(el("h3", {}, el("span", { text: "The three gates" }), el("b", { text: `${result.gates.filter((g) => g.open).length} of 3 open` })), gates);
+
+  const next = el("ol", { class: "next" });
+  for (const n of d.next) next.append(el("li", { text: n }));
+  card.append(el("h3", {}, el("span", { text: "Next" })), next);
+
+  const add = el("button", { type: "button", class: "primary", text: "Add to shortlist" });
+  add.addEventListener("click", () => {
+    const wf = current();
+    shortlist = shortlist.filter((w) => w.id !== wf.id).concat(wf);
+    renderShortlist();
+    shortlistSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  const reset = el("button", { type: "button", text: "Start another" });
+  reset.addEventListener("click", () => {
+    form.reset(); nameInput.value = ""; teamInput.value = ""; exampleSelect.value = "";
+    render(); nameInput.focus();
+  });
+  card.append(el("div", { class: "actions" }, add, reset));
+}
+
+function renderShortlist() {
+  shortlistSection.hidden = shortlist.length === 0;
+  rows.replaceChildren();
+  for (const r of rank(shortlist)) {
+    const open = r.card.gates.filter((g) => g.open).length;
+    const edit = el("button", { type: "button", text: "Open" });
+    edit.addEventListener("click", () => { fill(r.workflow); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    const remove = el("button", { type: "button", text: "Remove", "aria-label": `Remove ${r.workflow.name}` });
+    remove.addEventListener("click", () => { shortlist = shortlist.filter((w) => w.id !== r.workflow.id); renderShortlist(); });
+    rows.append(el("tr", {},
+      el("td", { class: "n", text: String(r.position) }),
+      el("td", {}, el("div", { text: r.workflow.name }), el("div", { class: "team", text: r.workflow.team })),
+      el("td", { class: "n", text: `${r.card.total}/10` }),
+      el("td", { class: "n", text: String(r.card.smells.length) }),
+      el("td", { class: "n", text: `${open}/3` }),
+      el("td", {}, el("span", { class: `pill ${r.card.decision.verdict}`, text: LABEL[r.card.decision.verdict] })),
+      el("td", {}, el("div", { class: "actions", style: "margin:0" }, edit, remove))));
+  }
+}
+
+form.addEventListener("input", render);
+exampleSelect.addEventListener("change", () => {
+  const ex = EXAMPLES.find((e) => e.id === exampleSelect.value);
+  if (ex) fill(ex);
+});
+document.getElementById("clear").addEventListener("click", () => { shortlist = []; renderShortlist(); });
+document.getElementById("download").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(shortlist, null, 2) + "\n"], { type: "application/json" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: "shortlist.json" });
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+render();
+</script>
+</body>
+</html>

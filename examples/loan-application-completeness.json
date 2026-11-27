@@ -1,0 +1,25 @@
+{
+  "id": "loan-application-completeness",
+  "name": "Check loan applications are complete",
+  "team": "Credit union lending",
+  "description": "Each application is checked for identity, income evidence and guarantor details before it reaches a loan officer. Incomplete ones go back to the member with a plain list of what is missing.",
+  "answers": {
+    "bypass": "never",
+    "runsPerWeek": 180,
+    "whoNotices": "senior-or-customer",
+    "baseline": "measured",
+    "measurableAfter": true,
+    "weeksToLive": 3,
+    "alreadyDone": false,
+    "oldWayStays": false,
+    "approval": "named-approver",
+    "singleVendor": false,
+    "access": "all",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "start-here",
+    "rule": "R5"
+  }
+}

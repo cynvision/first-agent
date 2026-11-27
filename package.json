@@ -1,0 +1,32 @@
+{
+  "name": "first-agent",
+  "version": "0.1.0",
+  "description": "A scorecard for choosing the first workflow to give an agent: five tests, five warning signs, three gates, and a rule table that decides.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "first-agent": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "score": "node src/cli.ts score",
+    "rank": "node src/cli.ts rank",
+    "ask": "node src/cli.ts ask",
+    "build:web": "node scripts/build-web.ts",
+    "dev": "node web/serve.ts"
+  },
+  "keywords": [
+    "agents",
+    "deployment",
+    "prioritisation",
+    "scorecard"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}

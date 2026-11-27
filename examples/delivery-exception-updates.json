@@ -1,0 +1,25 @@
+{
+  "id": "delivery-exception-updates",
+  "name": "Tell customers about delivery exceptions",
+  "team": "Logistics customer service",
+  "description": "When a parcel is delayed, damaged or held, the customer gets a message that says what happened and what happens next. Today an agent in the call centre finds out when the customer rings.",
+  "answers": {
+    "bypass": "never",
+    "runsPerWeek": 900,
+    "whoNotices": "senior-or-customer",
+    "baseline": "measured",
+    "measurableAfter": true,
+    "weeksToLive": 2,
+    "alreadyDone": false,
+    "oldWayStays": false,
+    "approval": "none",
+    "singleVendor": false,
+    "access": "some",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "close-the-gates",
+    "rule": "R4"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "annual-fraud-report",
+  "name": "Draft the annual fraud report",
+  "team": "Insurance fraud team",
+  "description": "Once a year the team writes a report on fraud patterns for the board. The idea is an agent that drafts it from the year's case notes.",
+  "answers": {
+    "bypass": "sometimes",
+    "runsPerWeek": 0.02,
+    "whoNotices": "senior-or-customer",
+    "baseline": "estimate",
+    "measurableAfter": false,
+    "weeksToLive": 8,
+    "alreadyDone": false,
+    "oldWayStays": false,
+    "approval": "none",
+    "singleVendor": false,
+    "access": "all",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "not-first",
+    "rule": "R1"
+  }
+}

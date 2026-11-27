@@ -1,0 +1,25 @@
+{
+  "id": "claims-missing-documents",
+  "name": "Check new claims for missing documents",
+  "team": "Insurance claims",
+  "description": "Every new claim is checked against the list of documents its type needs. When something is missing, the customer is asked for it the same hour instead of when a handler reaches the file.",
+  "answers": {
+    "bypass": "never",
+    "runsPerWeek": 600,
+    "whoNotices": "senior-or-customer",
+    "baseline": "measured",
+    "measurableAfter": true,
+    "weeksToLive": 2,
+    "alreadyDone": false,
+    "oldWayStays": false,
+    "approval": "none",
+    "singleVendor": false,
+    "access": "all",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "start-here",
+    "rule": "R5"
+  }
+}

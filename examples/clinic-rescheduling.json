@@ -1,0 +1,25 @@
+{
+  "id": "clinic-rescheduling",
+  "name": "Reschedule appointments when a clinician is away",
+  "team": "Outpatient clinic front desk",
+  "description": "When a clinician is off, their patients are offered the nearest free slots by message and the diary is updated. The front desk does this by phone today, starting with whoever answers.",
+  "answers": {
+    "bypass": "never",
+    "runsPerWeek": 250,
+    "whoNotices": "senior-or-customer",
+    "baseline": "measured",
+    "measurableAfter": true,
+    "weeksToLive": 3,
+    "alreadyDone": false,
+    "oldWayStays": false,
+    "approval": "none",
+    "singleVendor": false,
+    "access": "all",
+    "benefitShown": "demo-only",
+    "owner": false
+  },
+  "expected": {
+    "verdict": "close-the-gates",
+    "rule": "R4"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "weekly-ops-summary",
+  "name": "Summarise the operations stand-ups",
+  "team": "Operations",
+  "description": "The team meets four mornings a week. An agent would write up decisions and owners afterwards. Useful, quick enough to build, and nothing anybody outside the team would miss.",
+  "answers": {
+    "bypass": "sometimes",
+    "runsPerWeek": 20,
+    "whoNotices": "the-team",
+    "baseline": "estimate",
+    "measurableAfter": true,
+    "weeksToLive": 5,
+    "alreadyDone": false,
+    "oldWayStays": false,
+    "approval": "none",
+    "singleVendor": false,
+    "access": "all",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "not-first",
+    "rule": "R3"
+  }
+}

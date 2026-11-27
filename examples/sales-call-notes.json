@@ -1,0 +1,25 @@
+{
+  "id": "sales-call-notes",
+  "name": "Write call notes into the sales record",
+  "team": "Sales",
+  "description": "After each call the agent writes the notes and next step into the customer record. Sales people can still type their own notes, or none, exactly as they do now.",
+  "answers": {
+    "bypass": "usually",
+    "runsPerWeek": 120,
+    "whoNotices": "the-team",
+    "baseline": "estimate",
+    "measurableAfter": true,
+    "weeksToLive": 2,
+    "alreadyDone": false,
+    "oldWayStays": true,
+    "approval": "none",
+    "singleVendor": false,
+    "access": "all",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "not-first",
+    "rule": "R1"
+  }
+}

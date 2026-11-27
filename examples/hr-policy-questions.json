@@ -1,0 +1,25 @@
+{
+  "id": "hr-policy-questions",
+  "name": "Answer staff questions about HR policy",
+  "team": "People team",
+  "description": "Staff ask about leave, expenses and notice periods. The intranet search already returns the right policy page for most of these, and people use it.",
+  "answers": {
+    "bypass": "sometimes",
+    "runsPerWeek": 60,
+    "whoNotices": "the-team",
+    "baseline": "estimate",
+    "measurableAfter": true,
+    "weeksToLive": 2,
+    "alreadyDone": true,
+    "oldWayStays": false,
+    "approval": "none",
+    "singleVendor": false,
+    "access": "all",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "not-first",
+    "rule": "R1"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "crm-email-drafts",
+  "name": "Draft follow-up emails inside the sales tool",
+  "team": "Sales",
+  "description": "The sales tool's own assistant drafts follow-up emails from the record. It works only inside that tool and only on what that tool holds.",
+  "answers": {
+    "bypass": "sometimes",
+    "runsPerWeek": 200,
+    "whoNotices": "the-team",
+    "baseline": "estimate",
+    "measurableAfter": true,
+    "weeksToLive": 1,
+    "alreadyDone": false,
+    "oldWayStays": false,
+    "approval": "none",
+    "singleVendor": true,
+    "access": "all",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "not-first",
+    "rule": "R1"
+  }
+}

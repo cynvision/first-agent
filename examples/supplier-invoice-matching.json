@@ -1,0 +1,25 @@
+{
+  "id": "supplier-invoice-matching",
+  "name": "Match supplier invoices to purchase orders",
+  "team": "Finance operations",
+  "description": "Each invoice is matched to its order and goods receipt, and mismatches are sent to the buyer. The finance system needs a new integration before anything can read from it.",
+  "answers": {
+    "bypass": "never",
+    "runsPerWeek": 400,
+    "whoNotices": "the-team",
+    "baseline": "estimate",
+    "measurableAfter": true,
+    "weeksToLive": 10,
+    "alreadyDone": false,
+    "oldWayStays": false,
+    "approval": "none",
+    "singleVendor": false,
+    "access": "all",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "not-first",
+    "rule": "R2"
+  }
+}

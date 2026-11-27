@@ -1,0 +1,25 @@
+{
+  "id": "refunds-under-limit",
+  "name": "Approve small refunds",
+  "team": "Retail customer service",
+  "description": "Refunds under a set amount are checked against the order and paid. Each one still needs a sign-off, and the sign-off sits in a shared inbox that three managers assume the others are watching.",
+  "answers": {
+    "bypass": "never",
+    "runsPerWeek": 300,
+    "whoNotices": "senior-or-customer",
+    "baseline": "measured",
+    "measurableAfter": true,
+    "weeksToLive": 4,
+    "alreadyDone": false,
+    "oldWayStays": false,
+    "approval": "unowned",
+    "singleVendor": false,
+    "access": "all",
+    "benefitShown": "real-cases",
+    "owner": true
+  },
+  "expected": {
+    "verdict": "not-first",
+    "rule": "R1"
+  }
+}
